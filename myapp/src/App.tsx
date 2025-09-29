@@ -1,21 +1,28 @@
 import React, { useState } from 'react';
-import Sidebar from "./components/Sidebar";
-import { View } from "./types";
+import Auth from './components/Auth';
+import MainLayout from './components/MainLayout';
 
+const App: React.FC = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [user, setUser] = useState<{ name: string } | null>(null);
 
-function App(){
-  const [currentView, setCurrentView] = useState<View>(View.Home);
+  const handleLogin = (name: string) => {
+    setUser({ name });
+    setIsAuthenticated(true);
+  };
 
   const handleLogout = () => {
-    console.log("User logged out");
+    setUser(null);
+    setIsAuthenticated(false);
   };
+
   return (
-    <div>
-      <Sidebar
-        currentView={currentView}
-        setCurrentView={setCurrentView}
-        onLogout={handleLogout}
-      />
+    <div className="h-screen bg-slate-900 text-slate-50 antialiased">
+      {isAuthenticated && user ? (
+        <MainLayout user={user} onLogout={handleLogout} />
+      ) : (
+        <Auth onLogin={handleLogin} />
+      )}
     </div>
   );
 };

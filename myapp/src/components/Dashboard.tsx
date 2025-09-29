@@ -1,13 +1,13 @@
-import React from "react";
-import Card from "./ui/Card";
-import ProgressChart from "./ProgressChart";
-import { DumbbellIcon } from "../constants";
+import React from 'react';
+import Card from './ui/Card';
+import ProgressChart from './ProgressChart';
+import { DumbbellIcon } from '../constants';
 
 interface DashboardProps {
     user: { name: string };
 }
 
-const StatCard: React.FC<{ title: string; value: string; icon: React.ElementType }> = ({ title, value, icon:Icon }) => (
+const StatCard: React.FC<{ title: string; value: string; icon: React.ElementType }> = ({ title, value, icon: Icon }) => (
     <Card className="flex items-center gap-4">
         <div className="bg-slate-700 p-3 rounded-full">
             <Icon className="h-6 w-6 text-cyan-400" />
